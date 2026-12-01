@@ -51,8 +51,10 @@ export const createStripeCheckout = async ({
           name: product.name,
           images: [product.imageUrl],
         },
-        unit_amount:
+        // O Stripe exige centavos inteiros; 36.2 * 100 = 3620.0000000000005.
+        unit_amount: Math.round(
           productsWithPrices.find((p) => p.id === product.id)!.price * 100,
+        ),
       },
       quantity: product.quantity,
     })),
