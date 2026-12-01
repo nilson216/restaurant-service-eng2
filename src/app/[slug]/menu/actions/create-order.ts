@@ -20,6 +20,14 @@ interface CreateOrderInput {
 }
 
 export const createOrder = async (input: CreateOrderInput) => {
+  // O valor vem da URL do cardápio, que aceita maiúsculas ou minúsculas
+  // (?consumptionMethod=dine_in). O enum do banco só aceita maiúsculas.
+  const consumptionMethod = Object.values(ConsumptionMethod).find(
+    (method) => method === String(input.consumptionMethod).toUpperCase(),
+  );
+  if (!consumptionMethod) {
+    throw new Error("Invalid consumption method");
+  }
   const restaurant = await db.restaurant.findUnique({
     where: {
       slug: input.slug,
@@ -55,7 +63,7 @@ export const createOrder = async (input: CreateOrderInput) => {
         (acc, product) => acc + product.price * product.quantity,
         0,
       ),
-      consumptionMethod: input.consumptionMethod,
+      consumptionMethod,
       restaurantId: restaurant.id,
     },
   });
