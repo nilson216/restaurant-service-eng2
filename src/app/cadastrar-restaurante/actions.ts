@@ -214,11 +214,13 @@ export async function createRestaurant(
         });
       }
     });
-
-    revalidatePath("/restaurantes-cadastrados");
-    redirect("/restaurantes-cadastrados");
   } catch (err) {
     console.error("[createRestaurant]", err);
     return { error: "Erro ao salvar no banco de dados. Tente novamente." };
   }
+
+  // Fora do try: o redirect() funciona lançando uma exceção, que o catch
+  // acima tratava como falha do banco mesmo com o restaurante já salvo.
+  revalidatePath("/restaurantes-cadastrados");
+  redirect("/restaurantes-cadastrados");
 }
