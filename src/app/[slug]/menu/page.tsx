@@ -7,11 +7,15 @@ import RestaurantHeader from "./components/header";
 
 interface RestaurantMenuPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ consumptionMethod: string }>;
+  searchParams: Promise<{ consumptionMethod?: string | string[] }>;
 }
 
-const isConsumptionMethodValid = (consumptionMethod: string) => {
-  return ["DINE_IN", "TAKEAWAY"].includes(consumptionMethod.toUpperCase());
+// O parâmetro vem da URL: pode faltar ou vir repetido (array)
+const isConsumptionMethodValid = (consumptionMethod?: string | string[]) => {
+  return (
+    typeof consumptionMethod === "string" &&
+    ["DINE_IN", "TAKEAWAY"].includes(consumptionMethod.toUpperCase())
+  );
 };
 
 const RestaurantMenuPage = async ({
