@@ -26,7 +26,7 @@ export default async function RestaurantesCadastradosPage({
 }: PageProps) {
   const { page: pageParam } = await searchParams;
   // parseInt devolve NaN para ?page=abc, e Math.max(1, NaN) continua NaN
-  const currentPage = Math.max(1, parseInt(pageParam || "1", 10) || 1);
+  let currentPage = Math.max(1, parseInt(pageParam || "1", 10) || 1);
 
   type RestaurantWithCount = Awaited<
     ReturnType<
@@ -47,6 +47,13 @@ export default async function RestaurantesCadastradosPage({
   try {
     // Buscar total de restaurantes
     totalCount = await db.restaurant.count();
+
+    // Página além da última (ex.: o único restaurante da última página foi
+    // excluído): volta para a última que existe em vez de mostrar lista vazia
+    currentPage = Math.min(
+      currentPage,
+      Math.max(1, Math.ceil(totalCount / RESTAURANTS_PER_PAGE)),
+    );
 
     // Buscar restaurantes da página atual
     restaurants = await db.restaurant.findMany({
