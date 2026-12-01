@@ -3,8 +3,6 @@
 import { ConsumptionMethod } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 
-import { formatCurrency } from "@/helpers/format-currency";
-import { sendOrderConfirmationEmail } from "@/lib/email";
 import { db } from "@/lib/prisma";
 
 import { removeCpfPunctuation } from "../helpers/cpf";
@@ -60,37 +58,10 @@ export const createOrder = async (input: CreateOrderInput) => {
       consumptionMethod: input.consumptionMethod,
       restaurantId: restaurant.id,
     },
-    include: {
-      orderProducts: {
-        include: {
-          product: true,
-        },
-      },
-    },
   });
 
-  // Enviar email de confirmação
-  try {
-    if (order.customerEmail) {
-      const items = order.orderProducts.map((op) => ({
-        name: op.product.name,
-        quantity: op.quantity,
-        price: formatCurrency(op.price),
-      }));
-
-      await sendOrderConfirmationEmail({
-        customerEmail: order.customerEmail,
-        customerName: order.customerName,
-        orderId: order.id.toString(),
-        totalAmount: formatCurrency(order.total),
-        items,
-        restaurantName: restaurant.name,
-      });
-    }
-  } catch (err) {
-    console.error("Erro ao enviar email de confirmação:", err);
-  }
-
+  // O e-mail de confirmação é enviado pelo webhook do Stripe, depois que o
+  // pagamento é confirmado (checkout.session.completed).
   revalidatePath(`/${input.slug}/menu`);
   return order;
 };
