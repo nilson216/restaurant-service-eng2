@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 
 import { db } from "@/lib/prisma";
 
-import { removeCpfPunctuation } from "../helpers/cpf";
+import { isValidCpf, removeCpfPunctuation } from "../helpers/cpf";
 
 interface CreateOrderInput {
   customerName: string;
@@ -36,18 +36,44 @@ export const createOrder = async (input: CreateOrderInput) => {
   if (!restaurant) {
     throw new Error("Restaurant not found");
   }
+  // Os dados chegam do navegador: a validação do formulário não vale aqui.
+  if (!input.customerName?.trim()) {
+    throw new Error("Customer name is required");
+  }
+  if (!isValidCpf(input.customerCpf ?? "")) {
+    throw new Error("Invalid CPF");
+  }
+  if (!Array.isArray(input.products) || input.products.length === 0) {
+    throw new Error("Order must have at least one product");
+  }
+  if (
+    input.products.some(
+      (product) => !Number.isInteger(product.quantity) || product.quantity < 1,
+    )
+  ) {
+    throw new Error("Invalid product quantity");
+  }
   const productsWithPrices = await db.product.findMany({
     where: {
       id: {
         in: input.products.map((product) => product.id),
       },
+      restaurantId: restaurant.id,
     },
   });
-  const productsWithPricesAndQuantities = input.products.map((product) => ({
-    productId: product.id,
-    quantity: product.quantity,
-    price: productsWithPrices.find((p) => p.id === product.id)!.price,
-  }));
+  const productsWithPricesAndQuantities = input.products.map((product) => {
+    const productWithPrice = productsWithPrices.find(
+      (p) => p.id === product.id,
+    );
+    if (!productWithPrice) {
+      throw new Error("Product not found in this restaurant");
+    }
+    return {
+      productId: product.id,
+      quantity: product.quantity,
+      price: productWithPrice.price,
+    };
+  });
   const order = await db.order.create({
     data: {
       status: "PENDING",
