@@ -1,6 +1,7 @@
 "use client";
 
 import { Product } from "@prisma/client";
+import { useParams } from "next/navigation";
 import { createContext, ReactNode, useState } from "react";
 
 export interface CartProduct
@@ -35,6 +36,17 @@ export const CartContext = createContext<ICartContext>({
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [products, setProducts] = useState<CartProduct[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+
+  // O provider fica no layout raiz e sobrevive à navegação entre restaurantes.
+  // O carrinho pertence a um restaurante: ao entrar em outro, começa vazio,
+  // senão o pedido sairia com produtos de um restaurante em nome de outro.
+  const { slug } = useParams<{ slug?: string }>();
+  const [cartSlug, setCartSlug] = useState(slug);
+  if (slug && slug !== cartSlug) {
+    setCartSlug(slug);
+    setProducts([]);
+    setIsOpen(false);
+  }
 
   const total = products.reduce((acc, product) => {
     return acc + product.price * product.quantity;
