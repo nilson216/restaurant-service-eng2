@@ -81,7 +81,7 @@ Outros scripts:
 | `STRIPE_WEBHOOK_SECRET_KEY` | Segredo de assinatura do webhook do Stripe | obrigatória para o webhook |
 | `RESEND_API_KEY` | Chave da API do Resend. Sem ela, o e-mail não é enviado e só aparece no log do servidor | vazia |
 | `RESEND_FROM_EMAIL` | Remetente dos e-mails | `onboarding@resend.dev` |
-| `NEXT_PUBLIC_APP_URL` | Endereço público da aplicação, usado no link do e-mail de confirmação | `https://seu-app.com` (endereço de exemplo) |
+| `NEXT_PUBLIC_APP_URL` | Endereço público da aplicação, usado no link do e-mail de confirmação (`/<slug>/orders?cpf=...`). Sem ela, o e-mail é enviado sem o botão de acompanhar o pedido | vazia |
 | `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | Rota para onde `/` leva o usuário logado | `/restaurantes-cadastrados` |
 
 O SDK do Clerk também precisa das chaves do projeto, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` e `CLERK_SECRET_KEY`. Elas são lidas pela própria biblioteca, não pelo código deste repositório.

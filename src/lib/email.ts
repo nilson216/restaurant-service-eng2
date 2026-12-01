@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 
+import { isValidUrl } from "@/lib/validators";
+
 interface ResendClient {
   emails: {
     send: (config: {
@@ -43,6 +45,23 @@ interface SendOrderConfirmationEmailInput {
     price: string;
   }>;
   restaurantName: string;
+  restaurantSlug: string;
+  customerCpf: string;
+}
+
+/**
+ * Monta o link da página de pedidos do restaurante (/[slug]/orders?cpf=...).
+ * Sem um NEXT_PUBLIC_APP_URL válido não há como saber o endereço público da
+ * aplicação, então retorna null e o e-mail é enviado sem o botão.
+ */
+function buildOrdersUrl(
+  input: SendOrderConfirmationEmailInput,
+): string | null {
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/+$/, "");
+  if (!baseUrl || !isValidUrl(baseUrl)) {
+    return null;
+  }
+  return `${baseUrl}/${encodeURIComponent(input.restaurantSlug)}/orders?cpf=${encodeURIComponent(input.customerCpf)}`;
 }
 
 /**
@@ -91,6 +110,16 @@ async function renderOrderConfirmationEmail(
       year: "numeric",
     });
 
+    // Sem link válido, remove o botão "Acompanhar Pedido" em vez de apontar
+    // para um endereço errado
+    const ordersUrl = buildOrdersUrl(input);
+    if (!ordersUrl) {
+      html = html.replace(
+        /<!-- BOTÃO CTA -->[\s\S]*?<!-- FIM BOTÃO CTA -->/,
+        "",
+      );
+    }
+
     // Substituir placeholders
     html = html
       .replaceAll("{{NOME_CLIENTE}}", input.customerName)
@@ -100,10 +129,7 @@ async function renderOrderConfirmationEmail(
       .replaceAll("{{VALOR_TOTAL}}", input.totalAmount)
       .replaceAll("{{ITEMS_HTML}}", itemsHtml)
       .replaceAll("{{RESTAURANTE_NOME}}", input.restaurantName)
-      .replaceAll(
-        "{{LINK_PEDIDO}}",
-        `${process.env.NEXT_PUBLIC_APP_URL || "https://seu-app.com"}/pedidos/${input.orderId}`,
-      );
+      .replaceAll("{{LINK_PEDIDO}}", ordersUrl ?? "");
 
     return html;
   } catch (error) {

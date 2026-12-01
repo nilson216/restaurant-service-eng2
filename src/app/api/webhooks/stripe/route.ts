@@ -93,6 +93,8 @@ export async function POST(request: Request) {
             totalAmount: formatCurrency(order.total),
             items,
             restaurantName: order.restaurant.name,
+            restaurantSlug: order.restaurant.slug,
+            customerCpf: order.customerCpf,
           });
 
           console.log(
