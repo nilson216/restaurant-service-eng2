@@ -44,6 +44,13 @@ export const createStripeCheckout = async ({
     metadata: {
       orderId,
     },
+    // A metadata da sessão não é copiada para o PaymentIntent nem para a
+    // cobrança. Sem isto o evento charge.failed chega ao webhook sem orderId.
+    payment_intent_data: {
+      metadata: {
+        orderId,
+      },
+    },
     line_items: products.map((product) => ({
       price_data: {
         currency: "brl",

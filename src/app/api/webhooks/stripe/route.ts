@@ -126,9 +126,13 @@ export async function POST(request: Request) {
         });
       }
       try {
+        // O Stripe não garante a ordem dos eventos e o cliente pode tentar
+        // outro cartão na mesma sessão: uma falha nunca rebaixa um pedido
+        // que já foi pago.
         const order = await db.order.update({
           where: {
             id: Number(orderId),
+            status: { in: ["PENDING", "PAYMENT_FAILED"] },
           },
           data: {
             status: "PAYMENT_FAILED",
