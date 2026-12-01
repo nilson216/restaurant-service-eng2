@@ -99,12 +99,16 @@ export async function createRestaurant(
     console.error("Error parsing categories or products", e);
   }
 
+  // O slug vira o caminho da página (/{slug}). O valor digitado também é
+  // normalizado: espaços, barras, acentos ou "?" gerariam uma URL que não abre.
+  const slug = generateSlug(slugRaw || name || "");
+
   // ----- Field validation -----
   const fieldErrors: ActionState["fieldErrors"] = {};
 
   const parsedRestaurantFields = restaurantFormSchema.safeParse({
     name,
-    slug: slugRaw || generateSlug(name || ""),
+    slug,
     description,
     avatarImageUrl: avatarImageUrlRaw || "",
     coverImageUrl: coverImageUrlRaw || "",
@@ -152,8 +156,6 @@ export async function createRestaurant(
   }
 
   // ----- Slug handling -----
-  const slug = slugRaw || generateSlug(name || "");
-
   const slugConflict = await db.restaurant.findUnique({ where: { slug } });
   if (slugConflict)
     return {

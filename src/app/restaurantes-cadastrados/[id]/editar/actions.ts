@@ -70,10 +70,16 @@ export async function updateRestaurant(
   const coverError = validateImageUrl(coverImageUrlRaw, "URL da capa");
   if (coverError) fieldErrors.coverImageUrl = coverError;
 
+  // O slug vira o caminho da página (/{slug}). O valor digitado também é
+  // normalizado: espaços, barras, acentos ou "?" gerariam uma URL que não abre.
+  const slug = generateSlug(slugRaw || name || "");
+  if (slug.length < 2) {
+    fieldErrors.slug = "A URL personalizada deve ter pelo menos 2 caracteres.";
+  }
+
   if (Object.keys(fieldErrors).length > 0) return { fieldErrors };
 
   // ----- Slug handling -----
-  const slug = slugRaw || generateSlug(name);
 
   // Check for slug conflict, but excluding the current restaurant
   const slugConflict = await db.restaurant.findFirst({
