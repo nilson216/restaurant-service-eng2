@@ -25,7 +25,8 @@ export default async function RestaurantesCadastradosPage({
   searchParams,
 }: PageProps) {
   const { page: pageParam } = await searchParams;
-  const currentPage = Math.max(1, parseInt(pageParam || "1", 10));
+  // parseInt devolve NaN para ?page=abc, e Math.max(1, NaN) continua NaN
+  const currentPage = Math.max(1, parseInt(pageParam || "1", 10) || 1);
 
   type RestaurantWithCount = Awaited<
     ReturnType<
