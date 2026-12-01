@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import { db } from "@/lib/prisma";
 
 import { removeCpfPunctuation } from "../menu/helpers/cpf";
@@ -11,6 +13,13 @@ interface OrdersPageProps {
 
 const OrdersPage = async ({ params, searchParams }: OrdersPageProps) => {
   const { slug } = await params;
+  const restaurant = await db.restaurant.findUnique({
+    where: { slug },
+    select: { id: true },
+  });
+  if (!restaurant) {
+    return notFound();
+  }
   const { cpf } = await searchParams;
   if (!cpf) {
     return <CpfForm />;
