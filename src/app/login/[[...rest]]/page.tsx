@@ -22,7 +22,7 @@ export default function LoginPage() {
           />
           <div>
             <h1 className="text-3xl font-bold text-[#00437A]">
-              Univali Service
+              Univali Services
             </h1>
             <p className="text-sm text-gray-600">Gerenciador de Serviço</p>
           </div>

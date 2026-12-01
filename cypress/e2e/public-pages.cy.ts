@@ -7,7 +7,7 @@ describe("Páginas públicas", () => {
     cy.get('img[alt="Gerenciador de Serviços do Restaurante"]').should(
       "be.visible",
     );
-    cy.contains("Univali Service").should("be.visible");
+    cy.contains("Univali Services").should("be.visible");
     cy.contains("Gerenciador de Serviço").should("be.visible");
   });
 
@@ -16,7 +16,7 @@ describe("Páginas públicas", () => {
 
     cy.get("[data-cy=register-page]").should("be.visible");
     cy.get("[data-cy=register-brand]").should("be.visible");
-    cy.get('img[alt="MEC Donalds"]').should("be.visible");
+    cy.get('img[alt="Univali Services"]').should("be.visible");
     cy.contains("Univali Services").should("be.visible");
   });
 

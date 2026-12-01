@@ -14,7 +14,7 @@ export default function RegisterPage() {
       >
         <Image
           src="/logo.png"
-          alt="MEC Donalds"
+          alt="Univali Services"
           width={150}
           height={150}
           className="rounded-full shadow-lg"
