@@ -156,9 +156,13 @@ const RestaurantCategories = ({ restaurant }: RestaurantCategoriesProps) => {
             </p>
           </div>
           <Button onClick={toggleCart}>Ver Carrinho</Button>
-          <CartSheet />
         </div>
       )}
+
+      {/* Fora do bloco acima: se o carrinho esvaziasse com a gaveta aberta,
+          ela era desmontada ainda marcada como aberta e reaparecia sozinha
+          na próxima tela. */}
+      <CartSheet />
 
       <ManageCategoryDialog 
         open={isManageCategoryOpen} 

@@ -39,6 +39,7 @@ const CartSheet = () => {
           </Card>
           <Button
             className="w-full rounded-full"
+            disabled={products.length === 0}
             onClick={() => setFinishOrderDialogIsOpen(true)}
           >
             Finalizar pedido
