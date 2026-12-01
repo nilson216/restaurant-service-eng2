@@ -5,10 +5,12 @@ import CpfForm from "./components/cpf-form";
 import OrderList from "./components/order-list";
 
 interface OrdersPageProps {
+  params: Promise<{ slug: string }>;
   searchParams: Promise<{ cpf: string }>;
 }
 
-const OrdersPage = async ({ searchParams }: OrdersPageProps) => {
+const OrdersPage = async ({ params, searchParams }: OrdersPageProps) => {
+  const { slug } = await params;
   const { cpf } = await searchParams;
   if (!cpf) {
     return <CpfForm />;
@@ -20,6 +22,10 @@ const OrdersPage = async ({ searchParams }: OrdersPageProps) => {
     },
     where: {
       customerCpf: removeCpfPunctuation(cpf),
+      // Só os pedidos feitos neste restaurante
+      restaurant: {
+        slug,
+      },
     },
     include: {
       restaurant: {
