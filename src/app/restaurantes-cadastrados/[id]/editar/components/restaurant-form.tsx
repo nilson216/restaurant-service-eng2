@@ -73,7 +73,7 @@ export default function RestaurantForm({ restaurant }: RestaurantFormProps) {
               id="slug"
               label="URL Personalizada"
               placeholder="gerado-automaticamente"
-              hint="Usado na URL: /restaurante/<slug>"
+              hint="Usado na URL: /<slug>"
               defaultValue={restaurant.slug}
               onFocus={(e) => {
                 (e.target as HTMLInputElement).dataset.touched = "true";

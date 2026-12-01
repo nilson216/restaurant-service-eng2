@@ -116,7 +116,7 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
         </div>
 
         <Button className="w-full rounded-full" onClick={handleAddToCart}>
-          Adicionar à Carrinho
+          Adicionar ao Carrinho
         </Button>
       </div>
       <CartSheet />

@@ -270,7 +270,7 @@ export default async function RestaurantesCadastradosPage({
         {totalPages > 1 && (
           <p className="mt-4 text-center text-sm text-gray-500">
             Página {currentPage} de {totalPages} • Exibindo {restaurants.length}{" "}
-            de {totalCount} restaurants
+            de {totalCount} restaurantes
           </p>
         )}
       </div>
