@@ -9,6 +9,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { PatternFormat } from "react-number-format";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -111,6 +112,7 @@ const FinishOrderDialog = ({ open, onOpenChange }: FinishOrderDialogProps) => {
       });
     } catch (error) {
       console.error(error);
+      toast.error("Não foi possível finalizar o pedido. Tente novamente.");
     } finally {
       setIsLoading(false);
     }
