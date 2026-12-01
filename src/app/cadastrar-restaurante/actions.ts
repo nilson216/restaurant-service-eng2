@@ -209,7 +209,7 @@ export async function createRestaurant(
             description: prod.description || "",
             price: prod.price,
             imageUrl:
-              prod.imageUrl || "https://placehold.co/400x400?text=Produto",
+              prod.imageUrl || "https://placehold.co/400x400.png?text=Produto",
             restaurantId: restaurant.id,
             menuCategoryId: categoryId,
           },

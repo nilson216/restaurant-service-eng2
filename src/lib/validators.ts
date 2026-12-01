@@ -19,9 +19,11 @@ export const VALIDATION_LIMITS = {
   CATEGORY_NAME_MAX: 50,
 };
 
+// O placehold.co responde SVG por padrão, formato que o otimizador de imagens
+// do Next recusa (erro 400). A extensão .png pede a mesma imagem em PNG.
 export const PLACEHOLDER_IMAGES = {
-  AVATAR: "https://placehold.co/200x200/orange/white?text=Logo",
-  COVER: "https://placehold.co/1200x400/gray/white?text=Capa",
+  AVATAR: "https://placehold.co/200x200/orange/white.png?text=Logo",
+  COVER: "https://placehold.co/1200x400/gray/white.png?text=Capa",
 };
 
 /**
