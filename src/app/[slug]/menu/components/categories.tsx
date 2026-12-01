@@ -70,6 +70,8 @@ const RestaurantCategories = ({ restaurant }: RestaurantCategoriesProps) => {
   };
 
   const handleDeleteCategory = async () => {
+    // Restaurante sem categoria: não há o que excluir
+    if (!selectedCategory) return;
     if (confirm("Tem certeza que deseja excluir esta categoria? Todos os produtos vinculados também serão excluídos.")) {
       await deleteCategory(selectedCategory.id, restaurant.slug);
       // O revalidatePath cuidará da atualização
