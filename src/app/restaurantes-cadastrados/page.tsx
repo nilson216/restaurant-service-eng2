@@ -85,8 +85,8 @@ export default async function RestaurantesCadastradosPage({
               Restaurantes
             </h1>
             <p className="mt-1 text-sm text-gray-500">
-              {restaurants.length}{" "}
-              {restaurants.length === 1
+              {totalCount}{" "}
+              {totalCount === 1
                 ? "restaurante cadastrado"
                 : "restaurantes cadastrados"}
             </p>
