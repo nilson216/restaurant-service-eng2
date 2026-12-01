@@ -1,6 +1,13 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-const isPublicRoute = createRouteMatcher(["/", "/login(.*)", "/register(.*)"]);
+// O webhook do Stripe é chamado pelo servidor do Stripe, sem sessão do Clerk.
+// A autenticidade é validada na própria rota pela assinatura (stripe-signature).
+const isPublicRoute = createRouteMatcher([
+  "/",
+  "/login(.*)",
+  "/register(.*)",
+  "/api/webhooks/stripe(.*)",
+]);
 
 export default clerkMiddleware(async (auth, req) => {
   // Proteger todas as rotas exceto as públicas
